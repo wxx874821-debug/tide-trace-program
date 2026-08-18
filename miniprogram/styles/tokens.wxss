@@ -1,0 +1,71 @@
+page {
+  --color-background: #f7f5ee;
+  --color-surface: #fffdf7;
+  --color-surface-secondary: #edf1ec;
+  --color-surface-primary: #dfece4;
+  --color-text-primary: #29312d;
+  --color-text-secondary: #747b75;
+  --color-text-caption: #979c96;
+  --color-primary: #477963;
+  --color-primary-strong: #315b4b;
+  --color-income: #3f7860;
+  --color-expense: #765f52;
+  --color-warning: #a97f3e;
+  --color-warning-soft: #f1e7cf;
+  --color-over: #9b674f;
+  --color-divider: #e4e4dc;
+  --color-disabled: #d5dbd6;
+
+  --space-xs: 8rpx;
+  --space-sm: 16rpx;
+  --space-md: 24rpx;
+  --space-lg: 32rpx;
+  --space-xl: 48rpx;
+  --page-padding: 32rpx;
+  --section-gap: 32rpx;
+  --card-padding: 28rpx;
+  --list-row-height: 96rpx;
+
+  --radius-small: 14rpx;
+  --radius-medium: 22rpx;
+  --radius-large: 30rpx;
+
+  --font-caption: 21rpx;
+  --font-body: 25rpx;
+  --font-card-title: 27rpx;
+  --font-section-title: 30rpx;
+  --font-page-title: 42rpx;
+  --font-amount: 56rpx;
+  --weight-regular: 400;
+  --weight-medium: 550;
+  --weight-semibold: 620;
+
+  --shadow-subtle: 0 6rpx 20rpx rgba(37, 43, 39, 0.035);
+  --shadow-focus: 0 12rpx 30rpx rgba(48, 91, 74, 0.16);
+
+  --button-height: 78rpx;
+  --motion-fast: 120ms;
+  --motion-normal: 220ms;
+  --motion-slow: 420ms;
+  --press-scale: 0.97;
+
+  /* Backward-compatible aliases while page styles migrate incrementally. */
+  --color-bg: var(--color-background);
+  --color-text: var(--color-text-primary);
+  --color-primary-soft: var(--color-surface-primary);
+  --space-1: var(--space-xs);
+  --space-2: var(--space-sm);
+  --space-3: var(--space-md);
+  --space-4: var(--space-lg);
+  --space-5: var(--space-xl);
+  --radius-sm: var(--radius-small);
+  --radius-md: var(--radius-medium);
+  --radius-lg: var(--radius-large);
+  --font-sm: var(--font-caption);
+  --font-md: var(--font-body);
+  --font-lg: var(--font-section-title);
+  --font-xl: var(--font-page-title);
+  --shadow-card: var(--shadow-subtle);
+  --duration-fast: var(--motion-fast);
+  --duration-normal: var(--motion-normal);
+}

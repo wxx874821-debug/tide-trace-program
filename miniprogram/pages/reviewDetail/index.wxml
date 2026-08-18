@@ -1,0 +1,27 @@
+<view class="page review-detail">
+  <view wx:if="{{!exists}}" class="empty-review">再生活几天，这里会慢慢留下东西。</view>
+  <block wx:else>
+    <view class="review-hero {{review.layout}}">
+      <text class="review-kicker">{{review.startDate}} — {{review.endDate}}</text>
+      <text class="review-name">{{review.typeLabel}}</text>
+      <image wx:if="{{review.heroArtwork.available}}" class="hero-art" src="{{review.heroArtwork.assetPath}}" mode="aspectFill" lazy-load aria-label="这段时间留下的岛" />
+      <text class="review-story">{{review.narrative}}</text>
+    </view>
+
+    <view wx:if="{{review.layout === 'note'}}" class="note-card">
+      <text class="note-heading">这三天</text>
+      <view class="review-facts compact"><view><text>支出</text><text>{{review.expenseLabel}}</text></view><view><text>收入</text><text>{{review.incomeLabel}}</text></view><view><text>记录</text><text>{{review.metrics.activeDays}} 天</text></view></view>
+      <text class="soft-copy">{{review.comparisonCopy}}</text>
+    </view>
+
+    <view wx:if="{{review.layout !== 'note'}}" class="review-facts"><view><text>支出</text><text>{{review.expenseLabel}}</text></view><view><text>收入</text><text>{{review.incomeLabel}}</text></view><view><text>结余</text><text>{{review.balanceLabel}}</text></view><view><text>留下记录</text><text>{{review.metrics.activeDays}} 天</text></view></view>
+
+    <view wx:if="{{review.topCategories.length}}" class="review-section"><text class="section-title">生活里的主要去向</text><view wx:for="{{review.topCategories}}" wx:key="categoryId" class="category-line"><view class="category-name"><image src="{{item.iconPath}}" mode="aspectFit" aria-hidden="true"/><text>{{item.name}}</text></view><text>{{item.amountLabel}}</text></view></view>
+
+    <view wx:if="{{review.layout === 'book' || review.layout === 'journal'}}" class="review-section timeline-section"><text class="section-title">{{review.layout === 'journal' ? '这一年的岛' : '这半年的岛'}}</text><scroll-view scroll-x enhanced show-scrollbar="false" class="island-timeline"><view class="timeline-row"><view wx:for="{{review.timeline}}" wx:key="yearMonth" class="timeline-item"><image wx:if="{{!item.empty && item.artwork.available}}" src="{{item.artwork.thumbnailPath}}" mode="aspectFill" lazy-load aria-label="{{item.monthLabel}}的岛"/><view wx:else class="timeline-empty">潮水安静着</view><text>{{item.monthLabel}}</text></view></view></scroll-view></view>
+
+    <view wx:if="{{review.traitBars.length}}" class="review-section"><text class="section-title">生活留下的气质</text><view wx:for="{{review.traitBars}}" wx:key="key" class="trait-row"><text>{{item.label}}</text><view class="trait-track"><view class="trait-fill" style="width:{{item.width}}%"></view></view></view></view>
+
+    <view class="review-section"><text class="section-title">岛的变化</text><block wx:if="{{review.islandChanged && review.beforeArtwork.available && review.afterArtwork.available}}"><view class="island-compare"><view><image src="{{review.beforeArtwork.assetPath}}" mode="aspectFill" lazy-load/><text>起初</text></view><view><image src="{{review.afterArtwork.assetPath}}" mode="aspectFill" lazy-load/><text>后来</text></view></view><text class="soft-copy">生活的长期方向发生了变化，岛也留下了新的形状。</text></block><text wx:else class="soft-copy">这段时间，岛没有发生明显变化。它只是安静地保持着原来的样子。</text></view>
+  </block>
+</view>

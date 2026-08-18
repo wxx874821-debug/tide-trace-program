@@ -1,0 +1,9 @@
+<view class="transaction" bindtap="handleTap" hover-class="transaction-pressed">
+  <view class="icon"><image class="icon-image" src="{{transaction.category.iconPath}}" mode="aspectFit" /></view>
+  <view class="content">
+    <text class="name">{{transaction.category.name}}</text>
+    <text class="meta">{{transaction.note || transaction.timeLabel}}</text>
+    <text wx:if="{{transaction.note}}" class="time">{{transaction.timeLabel}}</text>
+  </view>
+  <text class="amount {{transaction.type === 'income' ? 'income' : 'expense'}}">{{transaction.amountLabel}}</text>
+</view>

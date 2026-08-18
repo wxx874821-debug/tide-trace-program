@@ -1,0 +1,36 @@
+<view class="page home-page">
+  <view class="welcome">
+    <text class="home-title">{{greeting}}</text>
+    <text class="home-copy">生活流过，自有痕迹。</text>
+  </view>
+
+  <view class="month-card" bindtap="openBudget">
+    <block wx:if="{{hasBudget}}"><text class="month-label">{{budgetMainLabel}}</text><text class="month-amount">{{budgetRemaining}}</text><text class="month-hint">已支出 {{budgetSpent}} / {{budgetTotal}}</text><view class="home-progress"><view class="home-progress-fill" style="width: {{budgetProgressWidth}}%;"></view></view><text class="month-hint">消费节奏：{{budgetPace}}</text></block>
+    <block wx:else><text class="month-label">给这个月留个范围</text><text class="budget-empty-title">设置预算</text><text class="month-hint">设置后，可以看到本月还能花多少。</text></block>
+  </view>
+
+  <view class="today-grid">
+    <view class="today-card"><text class="today-label">今日支出</text><text class="today-value expense-text">{{todayExpense}}</text></view>
+    <view class="today-card"><text class="today-label">今日收入</text><text class="today-value income-text">{{todayIncome}}</text></view>
+  </view>
+
+  <view class="island-preview" bindtap="openIsland">
+    <view class="preview-copy-wrap"><text class="preview-title">岛屿手记</text><text class="preview-copy">{{islandPreviewCopy}}</text></view>
+    <view class="home-island-preview__art" aria-hidden="true"><island-scene wx:if="{{islandPreview}}" scene="{{islandPreview}}" artwork="{{islandArtwork}}" compact="{{true}}" motion-enabled="{{false}}" /></view>
+  </view>
+
+  <view wx:if="{{unreadReview}}" class="review-notice" bindtap="openReview"><text class="review-notice-title">{{unreadReview.noticeTitle}}</text><text class="review-notice-copy">{{unreadReview.narrative}}</text></view>
+  <view wx:if="{{showReminderHint}}" class="review-notice" bindtap="addTransaction"><text class="review-notice-title">今天还有没有什么想记下的？</text><text class="review-notice-copy">留一分钟，把今天轻轻放进汐迹里。</text></view>
+
+  <view class="recent-section">
+    <view class="section-heading"><text class="section-name">最近记录</text><text wx:if="{{hasTransactions}}" class="section-link" bindtap="openBills">全部</text></view>
+    <view wx:if="{{hasTransactions}}" class="recent-card">
+      <transaction-item wx:for="{{recent}}" wx:key="id" transaction="{{item}}" bind:select="openTransaction" />
+    </view>
+    <view wx:else class="empty-inline"><text class="empty-title">这里还没有留下记录</text><text class="empty-copy">记下今天的第一笔吧。</text></view>
+  </view>
+
+  <view class="quick-add-row">
+    <button class="add-button" bindtap="addTransaction" hover-class="add-button-pressed" aria-label="记一笔">＋</button>
+  </view>
+</view>

@@ -1,0 +1,42 @@
+{
+  "pages": [
+    "pages/home/index",
+    "pages/bills/index",
+    "pages/island/index",
+    "pages/analytics/index",
+    "pages/profile/index",
+    "pages/addTransaction/index",
+    "pages/transactionDetail/index",
+    "pages/categoryManager/index",
+    "pages/budget/index",
+    "pages/reviews/index",
+    "pages/reviewDetail/index",
+    "pages/islandMemory/index",
+    "pages/islandSnapshot/index",
+    "pages/feedback/index",
+    "pages/reminder/index"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#FFFDF7",
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "汐迹",
+    "backgroundColor": "#F7F5EE",
+    "backgroundTextStyle": "dark"
+  },
+  "tabBar": {
+    "color": "#7C817C",
+    "selectedColor": "#3D8064",
+    "backgroundColor": "#FFFDF7",
+    "borderStyle": "white",
+    "list": [
+      { "pagePath": "pages/home/index", "text": "首页" },
+      { "pagePath": "pages/bills/index", "text": "账单" },
+      { "pagePath": "pages/island/index", "text": "岛屿" },
+      { "pagePath": "pages/analytics/index", "text": "分析" },
+      { "pagePath": "pages/profile/index", "text": "我的" }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

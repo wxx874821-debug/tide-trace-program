@@ -1,0 +1,31 @@
+<view class="page bills-page">
+  <view class="month-switcher">
+    <view class="month-arrow" data-direction="-1" bindtap="changeMonth">‹</view>
+    <picker mode="date" fields="month" value="{{monthPickerValue}}" end="{{maxMonthDate}}" bindchange="pickMonth"><text class="month-title">{{monthLabel}}⌄</text></picker>
+    <view class="month-arrow {{canGoNext ? '' : 'arrow-disabled'}}" data-direction="1" bindtap="changeMonth">›</view>
+  </view>
+  <text wx:if="{{!canGoNext}}" class="month-limit-hint">已到当前月份</text>
+
+  <view class="summary-card">
+    <view class="summary-main"><text class="summary-label">支出</text><text class="summary-expense">{{summary.expenseLabel}}</text></view>
+    <view class="summary-side"><view><text class="summary-label">收入</text><text class="summary-value income">{{summary.incomeLabel}}</text></view><view><text class="summary-label">结余</text><text class="summary-value">{{summary.balanceLabel}}</text></view></view>
+  </view>
+
+  <view class="query-panel">
+    <view class="search-row"><text class="search-icon">⌕</text><input class="search-input" value="{{keyword}}" placeholder="搜索备注或分类" bindinput="handleSearch" /><text wx:if="{{keyword}}" class="clear-search" bindtap="clearSearch">清除</text></view>
+    <view class="filter-row">
+      <view class="filter-chip {{typeFilter === '' ? 'selected' : ''}}" data-type="" bindtap="setTypeFilter">全部</view>
+      <view class="filter-chip {{typeFilter === 'expense' ? 'selected' : ''}}" data-type="expense" bindtap="setTypeFilter">支出</view>
+      <view class="filter-chip {{typeFilter === 'income' ? 'selected' : ''}}" data-type="income" bindtap="setTypeFilter">收入</view>
+      <picker class="category-filter" range="{{categoryOptions}}" range-key="name" value="{{categoryIndex}}" bindchange="setCategoryFilter"><view class="filter-chip {{categoryIndex > 0 ? 'selected' : ''}}">{{categoryOptions[categoryIndex].name}}⌄</view></picker>
+    </view>
+  </view>
+
+  <view wx:if="{{hasTransactions}}" class="groups">
+    <view wx:for="{{groups}}" wx:key="dateKey" class="date-group">
+      <view class="date-heading"><text class="date-label">{{item.dateLabel}}</text><text class="date-summary">支出 {{item.summaryLabels.expenseLabel}} · 收入 {{item.summaryLabels.incomeLabel}}</text></view>
+      <view class="transactions"><transaction-item wx:for="{{item.transactions}}" wx:for-item="transaction" wx:key="id" transaction="{{transaction}}" bind:select="openTransaction" /></view>
+    </view>
+  </view>
+  <view wx:else class="empty-state"><view class="empty-mark">记</view><text class="empty-title">{{isFilteredEmpty ? '没有找到符合条件的记录。' : '这个月还没有留下记录。'}}</text><text wx:if="{{!isFilteredEmpty}}" class="empty-copy">记下这个月的第一笔吧。</text><button wx:if="{{!isFilteredEmpty}}" class="empty-button" bindtap="addTransaction">记一笔</button></view>
+</view>

@@ -1,0 +1,2 @@
+const { REVIEW_LABELS }=require('../../constants/review')
+Page({data:{reviews:[],empty:true},onShow(){const reviews=getApp().services.reviewService.getAll().map(item=>({...item,typeLabel:REVIEW_LABELS[item.type],dateLabel:`${item.startDate} — ${item.endDate}`}));this.setData({reviews,empty:!reviews.length})},openReview(event){wx.navigateTo({url:`/pages/reviewDetail/index?id=${event.currentTarget.dataset.id}`})}})

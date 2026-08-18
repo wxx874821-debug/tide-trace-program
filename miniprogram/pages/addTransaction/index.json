@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "记一笔",
+  "usingComponents": {
+    "amount-keyboard": "/components/amount-keyboard/index",
+    "category-picker": "/components/category-picker/index"
+  }
+}

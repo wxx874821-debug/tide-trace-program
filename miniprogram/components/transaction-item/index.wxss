@@ -1,0 +1,12 @@
+.transaction { display: flex; min-height: 104rpx; padding: 18rpx 0; align-items: center; border-bottom: 1rpx solid #ecebe4; transition: opacity 120ms ease; }
+.transaction:last-child { border-bottom: 0; }
+.transaction-pressed { opacity: 0.6; }
+.icon { display: flex; width: 68rpx; height: 68rpx; flex: 0 0 auto; align-items: center; justify-content: center; border-radius: 22rpx; color: #52766a; background: #eef3ef; font-size: 25rpx; font-weight: 650; }
+.content { display: flex; min-width: 0; margin-left: 20rpx; flex: 1; flex-direction: column; }
+.name { color: #252b27; font-size: 28rpx; font-weight: 600; }
+.meta, .time { overflow: hidden; margin-top: 5rpx; color: #92968f; font-size: 22rpx; text-overflow: ellipsis; white-space: nowrap; }
+.time { margin-top: 2rpx; font-size: 20rpx; }
+.amount { margin-left: 16rpx; font-size: 28rpx; font-weight: 650; }
+.expense { color: #765f52; }
+.income { color: #3d8064; }
+.icon-image { width: 34rpx; height: 34rpx; }

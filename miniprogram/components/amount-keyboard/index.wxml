@@ -1,0 +1,6 @@
+<view class="keyboard">
+  <view wx:for="{{keys}}" wx:key="*this" class="key {{item === 'delete' ? 'key-delete' : ''}}" data-key="{{item}}" bindtap="handleKey" hover-class="key-pressed" role="button" aria-label="{{item === 'delete' ? '删除' : item}}">
+    <text wx:if="{{item !== 'delete'}}">{{item}}</text>
+    <text wx:else>⌫</text>
+  </view>
+</view>

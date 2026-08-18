@@ -1,0 +1,14 @@
+<view class="page profile-page">
+  <view class="profile-header"><text class="profile-title">我的</text><text class="profile-copy">管理每天记账时使用的基础设置。</text></view>
+  <view class="data-summary"><text class="summary-title">我的汐迹</text><text class="summary-copy">你的记录只保存在当前设备中。</text></view>
+  <view class="settings-section">
+    <text class="settings-label">记账设置</text>
+    <view class="settings-list">
+      <view class="setting-row" bindtap="openCategoryManager" hover-class="setting-row-pressed"><view><text class="setting-title">分类管理</text><text class="setting-copy">新增、编辑、排序或归档分类</text></view><text class="entry-arrow">›</text></view>
+      <view class="setting-row" bindtap="openBudget" hover-class="setting-row-pressed"><view><text class="setting-title">预算管理</text><text class="setting-copy">给每个月的生活留一个范围</text></view><text class="entry-arrow">›</text></view>
+      <view class="setting-row" bindtap="openReviews" hover-class="setting-row-pressed"><view><text class="setting-title">生活回顾</text><text class="setting-copy">回看三日、月度、半年和年度留下的痕迹</text></view><text class="entry-arrow">›</text></view>
+      <view class="setting-row" bindtap="openReminder" hover-class="setting-row-pressed"><view><text class="setting-title">记账提醒</text><text class="setting-copy">选择一个适合自己的提醒时间</text></view><text class="entry-arrow">›</text></view>
+      <view class="setting-row" bindtap="openFeedback" hover-class="setting-row-pressed"><view><text class="setting-title">意见反馈</text><text class="setting-copy">告诉我们哪里还可以做得更好</text></view><text class="entry-arrow">›</text></view>
+    </view>
+  </view>
+</view>

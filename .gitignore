@@ -1,0 +1,41 @@
+# Dependencies and generated packages
+node_modules/
+miniprogram_npm/
+
+# WeChat DevTools machine-local settings
+project.private.config.json
+
+# Environment files and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+
+# Build, test, and editor output
+dist/
+build/
+coverage/
+.cache/
+.tmp/
+tmp/
+*.log
+*.tmp
+*.bak
+*.swp
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Large source/reference artwork kept locally, not in the repository
+art-source/
+docs/island-source-assets/
+docs/island-reference-assets/
+
+# One-off local screenshot/debug capture
+/033e75093e34dc3b1f4c7cc59e2afede.png

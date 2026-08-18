@@ -1,0 +1,45 @@
+<view class="entry-page">
+  <view class="entry-content">
+    <view class="type-switch">
+      <view class="type-option {{type === 'expense' ? 'active' : ''}}" data-type="expense" bindtap="handleTypeChange" hover-class="type-pressed">支出</view>
+      <view class="type-option {{type === 'income' ? 'active' : ''}}" data-type="income" bindtap="handleTypeChange" hover-class="type-pressed">收入</view>
+    </view>
+
+    <view class="amount-area">
+      <text class="amount">{{amountDisplay}}</text>
+      <text class="life-hint">{{lifeHint}}</text>
+    </view>
+
+    <view class="category-section">
+      <view wx:if="{{recentCategories.length}}" class="recent-categories">
+        <text class="category-caption">最近</text>
+        <category-picker categories="{{recentCategories}}" selected-id="{{selectedCategoryId}}" bind:select="handleCategorySelect" />
+        <text class="category-caption all-caption">全部分类</text>
+      </view>
+      <category-picker categories="{{categories}}" selected-id="{{selectedCategoryId}}" bind:select="handleCategorySelect" />
+    </view>
+
+    <view class="details-card">
+      <view class="field">
+        <text class="field-label">备注</text>
+        <input class="note-input" value="{{note}}" maxlength="100" placeholder="写点什么（可选）" bindinput="handleNoteInput" />
+      </view>
+      <view class="field field-row">
+        <text class="field-label">时间</text>
+        <view class="pickers">
+          <picker mode="date" value="{{dateValue}}" start="{{minDate}}" end="{{maxDate}}" bindchange="handleDateChange"><text class="picker-value">{{dateValue}}</text></picker>
+          <picker mode="time" value="{{timeValue}}" bindchange="handleTimeChange"><text class="picker-value">{{timeValue}}</text></picker>
+        </view>
+      </view>
+      <view class="field field-row">
+        <text class="field-label">支付方式</text>
+        <picker mode="selector" range="{{paymentMethods}}" range-key="label" value="{{paymentMethodIndex}}" bindchange="handlePaymentMethodChange"><text class="picker-value">{{paymentMethods[paymentMethodIndex].label}}</text></picker>
+      </view>
+    </view>
+  </view>
+
+  <view class="keyboard-section">
+    <amount-keyboard bind:key="handleAmountKey" />
+    <button class="primary-submit {{!canSubmit || isSubmitting ? 'disabled' : ''}}" disabled="{{!canSubmit || isSubmitting}}" bindtap="handleSubmit">{{isEditing ? '保存修改' : '记下这笔'}}</button>
+  </view>
+</view>

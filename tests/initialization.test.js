@@ -1,0 +1,32 @@
+const test = require('node:test')
+const assert = require('node:assert/strict')
+const { STORAGE_KEYS, CURRENT_SCHEMA_VERSION } = require('../miniprogram/constants/storage')
+const { initializeApp } = require('../miniprogram/services/app-initialization-service')
+const { createMemoryStorage } = require('./helpers')
+
+test('首次启动写入当前 schema 和全部默认分类', () => {
+  const storageApi = createMemoryStorage()
+  const context = initializeApp({ storageApi })
+  const root = context.rootStore.read()
+  assert.equal(root.schemaVersion, CURRENT_SCHEMA_VERSION)
+  assert.deepEqual(root.data.budgets, [])
+  assert.equal(root.data.islandDailyState, null)
+  assert.equal(root.data.categories.length, 18)
+  assert.equal(root.data.categories.filter(item => item.type === 'expense').length, 11)
+  assert.equal(root.data.categories.filter(item => item.type === 'income').length, 7)
+  assert.equal(root.data.categories.every(item => item.iconKey), true)
+  assert.deepEqual(root.data.reviews, [])
+  assert.equal(root.data.reminderPreference, null)
+  assert.equal(root.data.metadata.defaultCategoriesInitialized, true)
+  assert.ok(storageApi.snapshot()[STORAGE_KEYS.ROOT])
+})
+
+test('默认分类只初始化一次，不覆盖用户删除结果', () => {
+  const storageApi = createMemoryStorage()
+  const first = initializeApp({ storageApi })
+  const removedId = first.categoryRepository.getAll()[0].id
+  first.categoryRepository.remove(removedId)
+  const second = initializeApp({ storageApi })
+  assert.equal(second.categoryRepository.getAll().length, 17)
+  assert.equal(second.categoryRepository.getById(removedId), null)
+})

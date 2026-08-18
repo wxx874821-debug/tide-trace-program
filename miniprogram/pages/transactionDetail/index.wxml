@@ -1,0 +1,19 @@
+<view class="page detail-page">
+  <view wx:if="{{exists}}">
+    <view class="detail-hero">
+      <view class="detail-icon"><image class="detail-icon-image" src="{{transaction.category.iconPath}}" mode="aspectFit" /></view>
+      <text class="detail-category">{{transaction.category.name}} · {{transaction.typeLabel}}</text>
+      <text class="detail-amount {{transaction.type === 'income' ? 'income' : 'expense'}}">{{transaction.amountLabel}}</text>
+    </view>
+    <view class="detail-card">
+      <view wx:if="{{transaction.note}}" class="detail-row"><text class="row-label">备注</text><text class="row-value">{{transaction.note}}</text></view>
+      <view class="detail-row"><text class="row-label">日期</text><text class="row-value">{{transaction.dateLabel}}</text></view>
+      <view class="detail-row"><text class="row-label">时间</text><text class="row-value">{{transaction.timeLabel}}</text></view>
+      <view wx:if="{{transaction.paymentMethodLabel}}" class="detail-row"><text class="row-label">支付方式</text><text class="row-value">{{transaction.paymentMethodLabel}}</text></view>
+      <view wx:if="{{transaction.tagsLabel}}" class="detail-row"><text class="row-label">标签</text><text class="row-value">{{transaction.tagsLabel}}</text></view>
+    </view>
+    <button class="edit-button" bindtap="editTransaction">编辑</button>
+    <button class="delete-button" bindtap="deleteTransaction">删除记录</button>
+  </view>
+  <view wx:else class="missing"><text class="missing-title">记录已经不在这里了</text><text class="missing-copy">返回账单页可以查看最新记录。</text></view>
+</view>

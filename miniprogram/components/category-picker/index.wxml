@@ -1,0 +1,6 @@
+<view class="category-grid">
+  <view wx:for="{{categories}}" wx:key="id" class="category {{selectedId === item.id ? 'category-selected' : ''}}" data-id="{{item.id}}" bindtap="handleSelect" hover-class="category-pressed" role="button" aria-label="{{item.name}}">
+    <view class="category-icon"><image class="category-icon-image" src="{{item.iconPath}}" mode="aspectFit" /></view>
+    <text class="category-name">{{item.name}}</text>
+  </view>
+</view>

@@ -1,0 +1,28 @@
+<view class="page analytics-page">
+  <view class="month-switcher">
+    <view class="month-arrow" data-direction="-1" bindtap="changeMonth">‹</view>
+    <picker mode="date" fields="month" value="{{monthPickerValue}}" end="{{maxMonthDate}}" bindchange="pickMonth"><text class="month-title">{{monthLabel}}⌄</text></picker>
+    <view class="month-arrow {{canGoNext ? '' : 'arrow-disabled'}}" data-direction="1" bindtap="changeMonth">›</view>
+  </view>
+  <text wx:if="{{!canGoNext}}" class="month-limit-hint">已到当前月份</text>
+
+  <view wx:if="{{status === 'loading'}}" class="state-panel"><text>正在整理这个月的记录…</text></view>
+  <view wx:elif="{{status === 'error'}}" class="state-panel"><text class="state-title">暂时没能整理出来</text><button class="quiet-button" bindtap="retry">再试一次</button></view>
+  <view wx:elif="{{status === 'empty'}}" class="state-panel"><view class="analytics-empty__asset" aria-hidden="true"></view><text class="state-title">这个月还没有记录</text><text class="state-copy">记下一笔后，这里会慢慢出现生活的轮廓。</text><button class="primary-button" bindtap="addTransaction">记一笔</button></view>
+
+  <block wx:else>
+    <view class="section-card facts-card">
+      <text class="period-label">这个月</text>
+      <view class="facts-grid"><view><text class="fact-label">支出</text><text class="fact-value expense">{{facts.expenseLabel}}</text></view><view><text class="fact-label">收入</text><text class="fact-value income">{{facts.incomeLabel}}</text></view><view><text class="fact-label">结余</text><text class="fact-value">{{facts.balanceLabel}}</text></view></view>
+      <view wx:if="{{hasBudget}}" class="budget-fact"><text>预算剩余</text><text>{{facts.budgetRemainingLabel}}</text></view>
+    </view>
+
+    <view class="analytics-section"><text class="section-title">钱花在了哪里</text><view class="section-card category-card"><view wx:for="{{categories}}" wx:key="category.id" class="category-row"><view class="category-heading"><view class="analytics-category-name"><image class="analytics-category-icon" src="{{item.category.iconPath}}" mode="aspectFit" /><text class="category-name">{{item.category.name}}</text></view><text class="category-meta">{{item.amountLabel}} · {{item.percentageLabel}}</text></view><view class="bar-track"><view class="category-bar" style="width: {{item.barWidth}}%;"></view></view></view></view></view>
+
+    <view class="analytics-section"><text class="section-title">最近几个月</text><view class="section-card"><view class="trend-chart"><view wx:for="{{trend}}" wx:key="month" class="trend-column"><view class="trend-area"><view class="trend-bar" style="height: {{item.barHeight}}%;"></view></view><text class="trend-label">{{item.label}}</text><text class="trend-value">{{item.amountLabel}}</text></view></view></view></view>
+
+    <view class="analytics-section"><text class="section-title">日常分布</text><view class="section-card daily-grid"><view><text class="fact-label">日均支出</text><text class="daily-value">{{daily.averageLabel}}</text></view><view><text class="fact-label">最高一天</text><text class="daily-value">{{daily.highestLabel}}</text><text class="daily-hint">{{daily.highestDateLabel}}</text></view></view></view>
+
+    <view wx:if="{{insights.length}}" class="analytics-section"><text class="section-title">一些变化</text><view wx:for="{{insights}}" wx:key="id" class="insight-card"><text class="insight-title">{{item.title}}</text><text class="insight-body">{{item.body}}</text></view></view>
+  </block>
+</view>

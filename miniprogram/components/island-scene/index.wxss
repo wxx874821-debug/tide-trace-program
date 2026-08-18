@@ -1,0 +1,9 @@
+:host { display: block; width: 100%; height: 100%; }
+.scene { position: relative; z-index: 0; width: 100%; height: 100%; min-height: 0; overflow: hidden; background: var(--color-surface-secondary); }
+.scene--compact { min-height: 76rpx; aspect-ratio: auto; border-radius: var(--radius-small); }
+.scene__asset { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.scene__artwork { position: absolute; z-index: 1; inset: 0; display: block; width: 100%; height: 100%; opacity: 1; visibility: visible; object-fit: contain; }
+.scene__neutral { position: absolute; z-index: 0; inset: 0; background: var(--color-surface-secondary); }
+@keyframes island-drift { 0%,100% { transform: translate3d(0,0,0); } 50% { transform: translate3d(0,2rpx,0); } }
+.scene--motion .scene__asset--ambient { animation: island-drift 12s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .scene--motion .scene__asset--ambient { animation: none; } }

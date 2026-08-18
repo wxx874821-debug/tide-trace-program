@@ -1,0 +1,5 @@
+<view class="scene {{compact ? 'scene--compact' : ''}} {{motionEnabled ? 'scene--motion' : ''}}" data-stage="{{scene.stage}}">
+  <image wx:if="{{artwork && artwork.available && activeAssetPath && !artworkFailed}}" class="scene__artwork" src="{{activeAssetPath}}" mode="aspectFit" bindload="handleArtworkLoad" binderror="handleArtworkError" aria-label="岛屿水彩画面" />
+  <block wx:elif="{{!artwork}}"><image wx:for="{{scene.renderLayers}}" wx:key="id" class="scene__asset scene__asset--{{item.layer}} {{item.motion ? 'scene__asset--ambient' : ''}}" src="{{item.path}}" mode="aspectFill" aria-hidden="true" /></block>
+  <view wx:if="{{artworkFailed || (artwork && !artwork.available)}}" class="scene__neutral" aria-label="岛屿画面暂时不可用"></view>
+</view>

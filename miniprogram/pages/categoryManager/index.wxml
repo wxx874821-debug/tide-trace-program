@@ -1,0 +1,17 @@
+<view class="page manager-page">
+  <view class="type-switch"><view class="type-option {{type === 'expense' ? 'active' : ''}}" data-type="expense" bindtap="changeType">支出</view><view class="type-option {{type === 'income' ? 'active' : ''}}" data-type="income" bindtap="changeType">收入</view></view>
+  <view class="icon-pool">
+    <view wx:for="{{iconOptions}}" wx:key="key" class="icon-choice {{iconKey === item.key ? 'selected' : ''}}" data-key="{{item.key}}" bindtap="selectIcon"><image src="{{item.path}}" mode="aspectFit" /></view>
+  </view>
+  <view class="editor">
+    <input class="name-input" value="{{name}}" maxlength="12" placeholder="分类名称" bindinput="inputName" />
+    <button class="save-category" disabled="{{isSaving}}" bindtap="saveCategory">{{editingId ? '保存' : '新增'}}</button>
+  </view>
+  <text wx:if="{{editingId}}" class="cancel-edit" bindtap="cancelEdit">取消编辑</text>
+  <view class="category-list">
+    <view wx:for="{{categories}}" wx:key="id" class="category-row">
+      <view class="category-identity" data-id="{{item.id}}" bindtap="startEdit"><view class="category-icon"><image src="{{item.iconPath}}" mode="aspectFit" /></view><view><text class="category-name">{{item.name}}</text><text class="category-kind">{{item.isDefault ? '默认分类' : '自定义分类'}}</text></view></view>
+      <view class="row-actions"><text class="row-action {{index === 0 ? 'muted' : ''}}" data-id="{{item.id}}" data-direction="up" bindtap="moveCategory">↑</text><text class="row-action {{index === categories.length - 1 ? 'muted' : ''}}" data-id="{{item.id}}" data-direction="down" bindtap="moveCategory">↓</text><text class="row-action archive" data-id="{{item.id}}" bindtap="archiveCategory">归档</text></view>
+    </view>
+  </view>
+</view>

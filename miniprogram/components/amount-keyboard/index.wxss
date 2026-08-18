@@ -1,0 +1,39 @@
+:host { display: block; width: 100%; max-width: 100%; min-width: 0; overflow-x: hidden; box-sizing: border-box; }
+
+.keyboard {
+  display: grid;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  padding: 0;
+  overflow-x: hidden;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12rpx;
+  box-sizing: border-box;
+}
+
+.key {
+  display: flex;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  height: 52px;
+  padding: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 16rpx;
+  color: #29322e;
+  background: #fffdf7;
+  font-size: 31rpx;
+  font-weight: 600;
+  box-shadow: 0 3rpx 9rpx rgba(37, 43, 39, 0.045);
+  transition: transform 100ms ease, background 100ms ease;
+  box-sizing: border-box;
+}
+
+.key-delete { color: #486d5d; background: #dbe8df; }
+.key-pressed { background: #d4e3da; transform: scale(0.97); }
+
+@media (max-width: 350px) {
+  .keyboard { gap: 10rpx; }
+}

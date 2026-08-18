@@ -1,0 +1,2 @@
+function createReviewPosterData(reviewModel){return {version:1,reviewId:reviewModel.id,type:reviewModel.type,title:reviewModel.typeLabel,period:`${reviewModel.startDate} — ${reviewModel.endDate}`,narrative:reviewModel.narrative,artworkId:reviewModel.heroArtwork&&reviewModel.heroArtwork.artworkId||null,artworkVersion:reviewModel.heroArtwork&&reviewModel.heroArtwork.version||null,topCategories:reviewModel.topCategories.slice(0,3).map(item=>item.name)}}
+module.exports={createReviewPosterData}

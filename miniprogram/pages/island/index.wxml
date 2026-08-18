@@ -1,0 +1,9 @@
+<view class="island-page">
+  <view class="island-scene-container" data-stage="{{profile.stage}}">
+    <island-scene wx:if="{{scene}}" class="island-scene__layer" scene="{{scene}}" artwork="{{artworkSelection}}" motion-enabled="{{motionEnabled}}" />
+    <view class="island-scene__overlay"><text class="scene-caption">{{status === 'error' ? '潮水暂时遮住了岛。' : sceneCopy.caption}}</text></view>
+  </view>
+  <view class="island-narrative"><text class="narrative-title">{{sceneCopy.title}}</text><text class="narrative-copy">{{sceneCopy.copy}}</text><view wx:if="{{traces.length}}" class="life-traces"><text wx:for="{{traces}}" wx:key="*this" class="life-trace">{{item}}</text></view></view>
+  <view class="island-memory-entry" bindtap="openMemory"><view><text class="memory-entry-title">过去的岛</text><text class="memory-entry-copy">{{memoryCount ? memoryCount + ' 个月的岛被留了下来' : '潮水还没有留下太多痕迹'}}</text></view><text class="memory-arrow">›</text></view>
+  <view wx:if="{{recentIslandChange}}" class="recent-change"><text>最近一次变化</text><text>{{recentIslandChange.narrative}}</text></view>
+</view>

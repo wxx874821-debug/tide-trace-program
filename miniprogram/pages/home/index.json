@@ -1,0 +1,4 @@
+{
+  "navigationBarTitleText": "汐迹",
+  "usingComponents": { "transaction-item": "/components/transaction-item/index", "island-scene": "/components/island-scene/index" }
+}

@@ -1,0 +1,21 @@
+<view class="page budget-page">
+  <view class="month-switcher"><view class="month-arrow" data-direction="-1" bindtap="changeMonth">‹</view><picker mode="date" fields="month" value="{{monthPickerValue}}" start="{{minMonthDate}}" end="{{maxMonthDate}}" bindchange="pickMonth"><text class="month-title">{{monthLabel}}⌄</text></picker><view class="month-arrow" data-direction="1" bindtap="changeMonth">›</view></view>
+
+  <view wx:if="{{hasMonthlyBudget}}" class="budget-hero {{summary.status}}">
+    <text class="hero-label">{{summary.mainLabel}}</text>
+    <text class="hero-amount">{{summary.mainAmountLabel}}</text>
+    <text class="hero-meta">已支出 {{summary.spentLabel}} / {{summary.budgetLabel}}</text>
+    <view class="progress-track"><view class="progress-fill" style="width: {{summary.progressWidth}}%;"></view></view>
+    <text class="pace-text">消费节奏：{{summary.paceLabel}} · {{summary.progressPercent}}%</text>
+    <text wx:if="{{summary.dailyAvailableLabel}}" class="daily-text">按现在的预算，接下来每天约可安排 {{summary.dailyAvailableLabel}}。</text>
+  </view>
+  <view wx:else class="budget-empty"><text class="empty-title">给这个月留个范围</text><text class="empty-copy">设置预算后，可以看到本月还能安排多少。</text></view>
+
+  <view class="setup-card"><text class="section-title">月总预算</text><view class="amount-editor"><text>¥</text><input type="digit" value="{{monthlyAmountInput}}" placeholder="3000" bindinput="inputMonthly" /><button bindtap="saveMonthly">{{hasMonthlyBudget ? '更新' : '保存'}}</button></view><text wx:if="{{hasMonthlyBudget}}" class="delete-link" bindtap="deleteMonthly">删除月总预算</text><button wx:if="{{previousAvailable}}" class="copy-button" bindtap="copyPrevious">沿用上月预算</button></view>
+
+  <view wx:if="{{insights.length}}" class="insight-card"><text class="section-title">这个月的节奏</text><text wx:for="{{insights}}" wx:key="*this" class="insight-line">{{item}}</text></view>
+
+  <view class="category-section"><text class="section-title">分类预算</text><view class="category-editor"><picker range="{{categories}}" range-key="name" value="{{categoryIndex}}" bindchange="selectCategory"><view class="category-select">{{categories[categoryIndex].name || '选择分类'}}⌄</view></picker><input type="digit" value="{{categoryAmountInput}}" placeholder="金额" bindinput="inputCategoryAmount" /><button bindtap="saveCategoryBudget">添加</button></view><text wx:if="{{categoryTotalHint}}" class="gentle-hint">{{categoryTotalHint}}</text>
+    <view wx:for="{{categorySummaries}}" wx:key="id" class="category-budget"><view class="category-heading"><view><text class="category-name">{{item.category.icon}} {{item.category.name}}</text><text class="category-meta">{{item.spentLabel}} / {{item.budgetLabel}}</text></view><text class="category-result">{{item.resultLabel}}</text></view><view class="category-progress"><view class="category-fill {{item.status}}" style="width: {{item.progressWidth}}%;"></view></view><view class="category-actions"><text data-index="{{index}}" bindtap="editCategoryBudget">修改</text><text data-index="{{index}}" bindtap="deleteCategoryBudget">删除</text></view></view>
+  </view>
+</view>
