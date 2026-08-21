@@ -1,6 +1,6 @@
 # Full Scene Artwork
 
-PHASE 4C 使用 4:3 完整水彩岛屿插画。Master 建议 1536 × 1152，生产资源压缩为 WebP；岛屿主体、海平线、镜头高度、地形轮廓和主要岩石应跨 Stage 与 Trait 分支保持一致。
+岛屿场景使用 4:3 水彩插画，原图建议为 1536 × 1152，发布时压缩为 WebP。不同状态的岛屿应保持相近的海平线、视角和地形轮廓。
 
 目录：`stage-0` 至 `stage-4`。Stage 0–2 只使用 default；Stage 3–4 使用 quietness、exploration、warmth、growth、mobility、home、balanced，并预留 default fallback。
 

@@ -4,7 +4,7 @@
 
 首批 Production Artwork 均由 Winslow Homer（1836–1910）的传统水彩作品处理而来。对应 Wikimedia Commons 文件页将作品及其二维忠实复制品标记为 Public Domain Mark 1.0 或 CC0；允许商业使用与修改，不要求署名。项目仍主动保留作者、标题、来源和处理记录。
 
-统一处理：居中裁切为 4:3、缩放至 1200×900、饱和度 88%、对比度 94%、亮度 104%、叠加 3.5% 奶油纸色，导出 WebP quality 82。未使用生成式编辑。
+图片统一居中裁切为 4:3，并调整到 1200×900。导出前统一了饱和度、对比度、亮度和纸张底色。
 
 | asset filename | original title | author | source page / original URL | license | commercial | modification | attribution | notes |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
