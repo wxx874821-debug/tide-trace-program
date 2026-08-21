@@ -1,5 +1,5 @@
 const ISLAND_ASSET_MANIFEST = Object.freeze([
-  // ART PACK 001 V2 contract (TIDE / TRACE / SHORE). Kept unavailable until watercolor production lands.
+  // 前三个阶段暂时使用整张场景图。
   { id: 'world_sky_watercolor_01', path: '/assets/island/world/sky/world_sky_watercolor_01.webp', layer: 'background', stages: ['trace','shore','islet'], tags: ['v2','base'], anchor: { x: 0.5, y: 0 }, available: false },
   { id: 'world_water_calm_01', path: '/assets/island/world/water/world_water_calm_01.webp', layer: 'water', stages: ['trace','shore','islet'], tags: ['v2','base','ambient'], anchor: { x: 0.5, y: 1 }, available: false },
   { id: 'world_tide_trace_01', path: '/assets/island/world/shore/world_tide_trace_01.webp', layer: 'water', stages: ['trace'], tags: ['v2'], anchor: { x: 0.5, y: 0.76 }, available: false },
@@ -14,7 +14,7 @@ const ISLAND_ASSET_MANIFEST = Object.freeze([
   { id: 'ambience_tide_soft_01', path: '/assets/island/ambience/tide/ambience_tide_soft_01.webp', layer: 'effects', stages: ['trace','shore','islet'], tags: ['v2','ambient'], anchor: { x: 0.5, y: 0.78 }, available: false },
   { id: 'foreground_watercolor_01', path: '/assets/island/world/foreground/foreground_watercolor_01.webp', layer: 'foreground', stages: ['trace','shore','islet'], tags: ['v2'], anchor: { x: 0.5, y: 1 }, available: false },
   { id: 'preview_tide_shore_01', path: '/assets/island/preview/preview_tide_shore_01.webp', layer: 'preview', stages: ['trace','shore','islet'], tags: ['v2','preview'], anchor: { x: 0.5, y: 0.5 }, available: false },
-  // Legacy Stage 3/4 contract remains available to the architecture but is outside ART PACK 001 V2.
+  // 后两个阶段根据岛屿气质选择场景。
   { id: 'background_storybook_01', path: '/assets/island/background/background_storybook_01.webp', layer: 'background', stages: ['trace','shore','islet','settled','lived_in'], tags: ['base'], anchor: { x: 0.5, y: 0 }, available: false },
   { id: 'water_calm_01', path: '/assets/island/water/water_calm_01.webp', layer: 'water', stages: ['trace','shore','islet','settled','lived_in'], tags: ['base','ambient'], anchor: { x: 0.5, y: 1 }, available: false },
   { id: 'terrain_shore_01', path: '/assets/island/terrain/terrain_shore_01.webp', layer: 'terrain', stages: ['shore'], tags: ['stage-1'], anchor: { x: 0.5, y: 0.76 }, available: false },
